@@ -1,0 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+namespace Blackcube\Html\Tag;
+
+use Blackcube\Html\Tag\Base\ListTag;
+
+/**
+ * The ol tag.
+ *
+ * @see https://www.w3.org/TR/html52/grouping-content.html#the-ol-element
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+class Ol extends ListTag
+{
+    protected function getName(): string
+    {
+        return 'ol';
+    }
+}

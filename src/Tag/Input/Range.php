@@ -1,0 +1,154 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+
+namespace Blackcube\Html\Tag\Input;
+
+use InvalidArgumentException;
+use Stringable;
+use Blackcube\Html\Html;
+use Blackcube\Html\Tag\Base\InputTag;
+use Blackcube\Html\Tag\CustomTag;
+
+/**
+ * An imprecise control for setting the element’s value to a string representing a number.
+ *
+ * @see https://html.spec.whatwg.org/multipage/input.html#range-state-(type=range)
+ *
+ * @copyright 2010-2026 Blackcube - Philippe Gaultier
+ * @license https://www.blackcube.io/license
+ * @link https://www.blackcube.io
+ */
+class Range extends InputTag
+{
+    private bool $showOutput = false;
+
+    /**
+     * @psalm-var non-empty-string
+     */
+    private string $outputTag = 'span';
+    private array $outputAttributes = [];
+
+    /**
+     * @psalm-var non-empty-string|null
+     */
+    private ?string $outputId = null;
+
+    /**
+     * Maximum value.
+     *
+     * @see https://html.spec.whatwg.org/multipage/input.html#attr-input-max
+     */
+    public function max(float|int|string|Stringable|null $value): static
+    {
+        $new = clone $this;
+        $new->attributes['max'] = $value;
+        return $new;
+    }
+
+    /**
+     * Minimum value.
+     *
+     * @see https://html.spec.whatwg.org/multipage/input.html#attr-input-min
+     */
+    public function min(float|int|string|Stringable|null $value): static
+    {
+        $new = clone $this;
+        $new->attributes['min'] = $value;
+        return $new;
+    }
+
+    /**
+     * Granularity to be matched by the form control's value.
+     *
+     * @see https://html.spec.whatwg.org/multipage/input.html#attr-input-step
+     */
+    public function step(float|int|string|Stringable|null $value): static
+    {
+        $new = clone $this;
+        $new->attributes['step'] = $value;
+        return $new;
+    }
+
+    /**
+     * ID of element that lists predefined options suggested to the user.
+     *
+     * @see https://html.spec.whatwg.org/multipage/input.html#the-list-attribute
+     */
+    public function list(?string $id): static
+    {
+        $new = clone $this;
+        $new->attributes['list'] = $id;
+        return $new;
+    }
+
+    public function showOutput(bool $show = true): static
+    {
+        $new = clone $this;
+        $new->showOutput = $show;
+        return $new;
+    }
+
+    public function outputTag(string $tagName): static
+    {
+        if ($tagName === '') {
+            throw new InvalidArgumentException('The output tag name it cannot be empty value.');
+        }
+
+        $new = clone $this;
+        $new->outputTag = $tagName;
+        return $new;
+    }
+
+    public function addOutputAttributes(array $attributes): static
+    {
+        $new = clone $this;
+        $new->outputAttributes = array_merge($this->outputAttributes, $attributes);
+        return $new;
+    }
+
+    public function outputAttributes(array $attributes): static
+    {
+        $new = clone $this;
+        $new->outputAttributes = $attributes;
+        return $new;
+    }
+
+    protected function prepareAttributes(): void
+    {
+        $this->attributes['type'] = 'range';
+
+        if ($this->showOutput) {
+            $this->fillOutputId();
+            $this->attributes['oninput'] = 'document.getElementById("' . $this->outputId . '").innerHTML=this.value';
+        }
+    }
+
+    protected function after(): string
+    {
+        if (!$this->showOutput) {
+            return '';
+        }
+
+        return "\n" . (new CustomTag($this->outputTag))
+                ->attributes($this->outputAttributes)
+                ->content((string) ($this->attributes['value'] ?? '-'))
+                ->id($this->outputId)
+                ->render();
+    }
+
+    /**
+     * @psalm-assert non-empty-string $this->outputId
+     */
+    private function fillOutputId(): void
+    {
+        $id = (string) ($this->outputAttributes['id'] ?? '');
+        $this->outputId = $id === '' ? Html::generateId('rangeOutput') : $id;
+    }
+}
