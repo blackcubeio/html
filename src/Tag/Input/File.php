@@ -26,6 +26,9 @@ use Blackcube\Html\Tag\Base\InputTag;
 class File extends InputTag
 {
     private ?string $uncheckValue = null;
+    /**
+     * @var array<string, mixed>
+     */
     private array $uncheckInputAttributes = [];
 
     public function uncheckValue(bool|float|int|string|Stringable|null $value): static
@@ -35,6 +38,9 @@ class File extends InputTag
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addUncheckInputAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -42,6 +48,9 @@ class File extends InputTag
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function uncheckInputAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -91,6 +100,7 @@ class File extends InputTag
             return '';
         }
 
+        // @phpstan-ignore-next-line cast.string (The name attribute is expected to be a scalar or null)
         $name = (string) ($this->attributes['name'] ?? '');
         if (empty($name)) {
             return '';

@@ -14,7 +14,7 @@ use Stringable;
 use Blackcube\Html\Tag\Li;
 
 /**
- * Base for list tags such as "ul" and "ol".
+ * Base for list tags such as "ul", "ol", and "menu".
  *
  * @copyright 2010-2026 Blackcube - Philippe Gaultier
  * @license https://www.blackcube.io/license
@@ -39,7 +39,7 @@ abstract class ListTag extends NormalTag
 
     /**
      * @param (string|Stringable|int|float|null)[] $strings Array of list item contents.
-     * @param array $attributes The tag attributes in terms of name-value pairs.
+     * @param array<string, mixed> $attributes The tag attributes in terms of name-value pairs.
      * @param bool $encode Whether to encode the item contents when rendering.
      */
     public function strings(array $strings, array $attributes = [], bool $encode = true): static

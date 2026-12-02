@@ -22,8 +22,8 @@ echo (new Link())->href('/page')->external()->content('Go');
 ```
 
 - Every yiisoft method returns `static`: `(new Link())->href('/page')` is a `Link`.
-- `$attributes` is `protected` on `Tag\Base\Tag` (`src/Tag/Base/Tag.php:27`): read and write it in your methods, as yiisoft does.
-- Render hooks, `protected`: `prepareAttributes()` (called before the attributes are rendered, `src/Tag/Base/Tag.php:177`), `before()` / `after()` (around the tag, `:179-184`), `prepend()` (right after the opening tag, `src/Tag/Base/NormalTag.php:53`). A semantic layer adds its classes in `prepareAttributes()`; `render()` itself is overridable too, nothing is `final`.
+- `$attributes` is `protected` on `Tag\Base\Tag` (`src/Tag/Base/Tag.php:30`): read and write it in your methods, as yiisoft does.
+- Render hooks, `protected`: `prepareAttributes()` (called before the attributes are rendered, `src/Tag/Base/Tag.php:175`), `before()` / `after()` (around the tag, `:177-182`), `prepend()` (right after the opening tag, `src/Tag/Base/NormalTag.php:53`). A semantic layer adds its classes in `prepareAttributes()`; `render()` itself is overridable too, nothing is `final`.
 - Measured: `tests/Model/TagCest.php::extendedTagKeepsItsClass`.
 
 ## 2. Static factories

@@ -28,6 +28,9 @@ class Fieldset extends NormalTag
 
     private ?Legend $legend = null;
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function legend(string|Stringable|null $content, array $attributes = []): static
     {
         $new = clone $this;
