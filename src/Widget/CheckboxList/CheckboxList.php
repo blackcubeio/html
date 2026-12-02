@@ -30,19 +30,31 @@ use function is_array;
 class CheckboxList implements NoEncodeStringableInterface
 {
     private ?string $containerTag = 'div';
+    /**
+     * @var array<string, mixed>
+     */
     private array $containerAttributes = [];
 
     private ?string $checkboxWrapTag = null;
+    /**
+     * @var array<string, mixed>
+     */
     private array $checkboxWrapAttributes = [];
 
+    /**
+     * @var array<string, mixed>
+     */
     private array $checkboxAttributes = [];
+    /**
+     * @var array<string, mixed>
+     */
     private array $checkboxLabelAttributes = [];
     private bool $checkboxLabelWrap = true;
     private string|Stringable $beforeCheckbox = '';
     private string|Stringable $afterCheckbox = '';
 
     /**
-     * @var array[]
+     * @var array<string, mixed>[]
      */
     private array $individualInputAttributes = [];
 
@@ -56,12 +68,12 @@ class CheckboxList implements NoEncodeStringableInterface
     private array $items = [];
 
     /**
-     * @psalm-var list<string>
+     * @var list<string>
      */
     private array $values = [];
 
     /**
-     * @psalm-var Closure(CheckboxItem):string|null
+     * @var (Closure(CheckboxItem): string)|null
      */
     private ?Closure $itemFormatter = null;
 
@@ -103,6 +115,9 @@ class CheckboxList implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function containerAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -117,6 +132,9 @@ class CheckboxList implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function checkboxWrapAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -141,6 +159,9 @@ class CheckboxList implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addCheckboxAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -148,6 +169,9 @@ class CheckboxList implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function checkboxAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -155,6 +179,9 @@ class CheckboxList implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addCheckboxLabelAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -162,6 +189,9 @@ class CheckboxList implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function checkboxLabelAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -199,6 +229,9 @@ class CheckboxList implements NoEncodeStringableInterface
     /**
      * @param array[] $attributes
      */
+    /**
+     * @param array<string, mixed>[] $attributes
+     */
     public function addIndividualInputAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -208,6 +241,9 @@ class CheckboxList implements NoEncodeStringableInterface
 
     /**
      * @param array[] $attributes
+     */
+    /**
+     * @param array<string, mixed>[] $attributes
      */
     public function individualInputAttributes(array $attributes): static
     {
@@ -255,7 +291,7 @@ class CheckboxList implements NoEncodeStringableInterface
     }
 
     /**
-     * @psalm-param iterable<int, Stringable|scalar|BackedEnum> $values
+     * @param iterable<int, Stringable|scalar|BackedEnum> $values
      */
     public function values(iterable $values): static
     {
@@ -308,7 +344,7 @@ class CheckboxList implements NoEncodeStringableInterface
     }
 
     /**
-     * @psalm-param Closure(CheckboxItem):string|null $formatter
+     * @param (Closure(CheckboxItem): string)|null $formatter
      */
     public function itemFormatter(?Closure $formatter): static
     {

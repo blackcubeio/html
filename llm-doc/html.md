@@ -1,6 +1,6 @@
 # html — The `Html` facade
 
-`Blackcube\Html\Html` (`src/Html.php:117`) is `Yiisoft\Html\Html` with its imports moved to `Blackcube\Html\Tag\*` and `Blackcube\Html\Widget\*`. `get_class_methods()` gives the same list for both (`tests/Model/HtmlCest.php::sameApiAsYiisoft`).
+`Blackcube\Html\Html` (`src/Html.php:165`) is `Yiisoft\Html\Html` with its imports moved to `Blackcube\Html\Tag\*` and `Blackcube\Html\Widget\*`. `get_class_methods()` gives the same list for both (`tests/Model/HtmlCest.php::sameApiAsYiisoft`).
 
 ## 1. The swap
 
@@ -10,7 +10,7 @@ use Blackcube\Html\Html;   // instead of Yiisoft\Html\Html
 
 Nothing else changes in the calling code. Every factory returns the Blackcube tag: `Html::a(): Tag\A`, `Html::img(): Tag\Img`, `Html::input(): Tag\Input`, `Html::checkbox(): Tag\Input\Checkbox`, `Html::select(): Tag\Select`, `Html::ul(): Tag\Ul`, `Html::table(): Tag\Table`, `Html::video(): Tag\Video`, `Html::tag(): Tag\CustomTag`, `Html::html(): Tag\Html`, `Html::checkboxList(): Widget\CheckboxList\CheckboxList`, `Html::radioList(): Widget\RadioList\RadioList`.
 
-## 2. Factories (signatures as in yiisoft 4.2)
+## 2. Factories (signatures as in yiisoft 4.3)
 
 | Method | Signature | Returns |
 |---|---|---|
@@ -40,12 +40,21 @@ Nothing else changes in the calling code. Every factory returns the Blackcube ta
 | `hr` / `meta` | `(array $attributes = [])` | the tag |
 | `link` / `cssFile` | `(?string $url, array $attributes = [])` | `Link` |
 | `script` / `javaScriptFile` / `style` / `noscript` | content or url first | `Script` / `Style` / `Noscript` |
+| `abbr` / `bdi` / `bdo` / `blockquote` / `canvas` / `cite` / `data` / `dd` / `del` / `details` / `dfn` / `dialog` / `dl` / `dt` / `figcaption` / `figure` / `head` / `ins` / `kbd` / `main` / `map` / `mark` / `meter` / `output` / `progress` / `q` / `rp` / `rt` / `ruby` / `s` / `samp` / `search` / `slot` / `sub` / `summary` / `sup` / `template` / `time` / `u` | `($content = '', array $attributes = [])` | the tag |
+| `object` / `var` | `($content = '', array $attributes = [])` | `ObjectTag` / `VarTag` |
+| `area` | `(?string $alt = null, array $attributes = [])` | `Area` |
+| `base` | `(?string $url = null, array $attributes = [])` | `Base` |
+| `embed` / `iframe` | `(?string $src = null, array $attributes = [])` | `Embed` / `Iframe` |
+| `menu` | `(array $attributes = [])` | `Menu` |
+| `wbr` | `()` | `Wbr` |
 
-Exact signatures: `src/Html.php:274-1613`.
+Exact signatures: `src/Html.php:322-2372`.
 
 ## 3. String helpers (ISO yiisoft, no tag involved)
 
-`encode()`, `encodeAttribute()`, `encodeUnquotedAttribute()`, `escapeJavaScriptStringValue()`, `openTag()`, `closeTag()`, `renderTagAttributes()`, `addCssClass()` / `removeCssClass()` (by reference), `addCssStyle()` / `removeCssStyle()`, `cssStyleFromArray()`, `cssStyleToArray()`, `normalizeRegexpPattern()`, `getArrayableName()`, `getNonArrayableName()`, `generateId(string $prefix = 'i')` (`src/Html.php:146`, through `IdGenerator::generate()`, `src/IdGenerator.php:34`: prefix + `hrtime(true)` + counter).
+`encode()`, `encodeAttribute()`, `encodeUnquotedAttribute()`, `escapeJavaScriptStringValue()`, `openTag()`, `closeTag()`, `renderTagAttributes()`, `addCssClass()` / `removeCssClass()` (by reference), `addCssStyle()` / `removeCssStyle()`, `cssStyleFromArray()`, `cssStyleToArray()`, `normalizeRegexpPattern()`, `getArrayableName()`, `getNonArrayableName()`, `generateId(string $prefix = 'i')` (`src/Html.php:192`, through `IdGenerator::generate()`, `src/IdGenerator.php:34`: prefix + `hrtime(true)` + counter).
+
+`addCssClass()` takes conditional classes: in the array, a string key with a boolean value adds the class when the value is `true`. `addCssClass($attributes, ['active' => true, 'hidden' => false, 'plain'])` on `['class' => 'base']` gives `['class' => ['base', 'active', 'plain']]`.
 
 `openTag('div', ['class' => 'x', 'data' => ['role' => 'test']])` → `<div class="x" data-role="test">`: `data`, `data-ng`, `ng`, `aria` arrays expand to one attribute per key; `class` and `aria-describedby` arrays join with a space (`DATA_ATTRIBUTES`, `ATTRIBUTES_WITH_CONCATENATED_VALUES`).
 
