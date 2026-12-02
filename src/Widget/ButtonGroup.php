@@ -28,12 +28,18 @@ use function is_string;
 class ButtonGroup implements NoEncodeStringableInterface
 {
     private ?string $containerTag = 'div';
+    /**
+     * @var array<string, mixed>
+     */
     private array $containerAttributes = [];
 
     /**
      * @var Button[]
      */
     private array $buttons = [];
+    /**
+     * @var array<string, mixed>
+     */
     private array $buttonAttributes = [];
     private string $separator = "\n";
 
@@ -64,6 +70,9 @@ class ButtonGroup implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function containerAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -79,7 +88,7 @@ class ButtonGroup implements NoEncodeStringableInterface
     }
 
     /**
-     * @param array $data Array of buttons. Each button is an array with label as first element and additional
+     * @param mixed[] $data Array of buttons. Each button is an array with label as first element and additional
      * name-value pairs as attributes of button.
      *
      * Example:
@@ -103,11 +112,15 @@ class ButtonGroup implements NoEncodeStringableInterface
             }
             $label = $row[0];
             unset($row[0]);
+            // @phpstan-ignore-next-line argument.type (The row is validated above, so remaining keys are button attributes)
             $buttons[] = Html::button($label, $row)->encode($encode);
         }
         return $this->buttons(...$buttons);
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function addButtonAttributes(array $attributes): static
     {
         $new = clone $this;
@@ -115,6 +128,9 @@ class ButtonGroup implements NoEncodeStringableInterface
         return $new;
     }
 
+    /**
+     * @param array<string, mixed> $attributes
+     */
     public function buttonAttributes(array $attributes): static
     {
         $new = clone $this;

@@ -24,29 +24,10 @@ abstract class MediaTag extends NormalTag
 {
     use TagSourcesTrait;
 
-    /**
-     * @psalm-suppress MissingClassConstType
-     */
     public const PRELOAD_NONE = 'none';
-
-    /**
-     * @psalm-suppress MissingClassConstType
-     */
     public const PRELOAD_METADATA = 'metadata';
-
-    /**
-     * @psalm-suppress MissingClassConstType
-     */
     public const PRELOAD_AUTO = 'auto';
-
-    /**
-     * @psalm-suppress MissingClassConstType
-     */
     public const CROSSORIGIN_ANONYMOUS = 'anonymous';
-
-    /**
-     * @psalm-suppress MissingClassConstType
-     */
     public const CROSSORIGIN_CREDENTIALS = 'use-credentials';
 
     private ?string $fallback = null;
