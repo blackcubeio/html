@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- `Aurelia::attributesCustomAttribute()` and `Aurelia::attributesCustomElement()` write a bound number as a number: `'reload.bind' => 2000` gives `reload.bind: 2000`, where it gave `reload.bind: '00'` (the value was handled as a quoted string, and lost its first and last digits).
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
