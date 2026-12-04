@@ -69,4 +69,30 @@ class AureliaCest
             'content.bind' => "'text'",
         ], $attributes);
     }
+
+    public function boundNumber(ModelTester $I): void
+    {
+        $I->wantTo('write a bound number as a number, not as a string');
+
+        $value = Aurelia::attributesCustomAttribute([
+            'content' => 'Done',
+            'reload.bind' => 2000,
+            'ratio.bind' => 1.5,
+            'duration' => 3000,
+        ]);
+
+        $I->assertSame('content: Done; reload.bind: 2000; ratio.bind: 1.5; duration: 3000;', $value);
+
+        $attributes = Aurelia::attributesCustomElement([
+            'count.bind' => 5,
+            'ratio.bind' => 1.5,
+            'label.bind' => '5',
+        ]);
+
+        $I->assertSame([
+            'count.bind' => '5',
+            'ratio.bind' => '1.5',
+            'label.bind' => "'5'",
+        ], $attributes);
+    }
 }

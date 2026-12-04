@@ -55,6 +55,8 @@ class Aurelia
                 $key = self::camelToKebab(self::getBaseName($key, $bindingCommand)) . '.' . $bindingCommand;
                 if (is_bool($value) === true) {
                     $value = $value ? 'true' : 'false';
+                } elseif (is_int($value) === true || is_float($value) === true) {
+                    $value = Json::encode($value);
                 } else {
                     $encoded = Json::encode($value);
                     $inner = substr($encoded, 1, -1);
@@ -100,6 +102,8 @@ class Aurelia
                     $encoded = Json::encode($value);
                     $inner = str_replace("'", "\\'", $encoded);
                     $value = $inner;
+                } elseif (is_int($value) === true || is_float($value) === true) {
+                    $value = Json::encode($value);
                 } else {
                     $encoded = Json::encode($value);
                     $inner = substr($encoded, 1, -1);
