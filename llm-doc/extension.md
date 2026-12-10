@@ -30,7 +30,7 @@ echo (new Link())->href('/page')->external()->content('Go');
 
 `Input::hidden()`, `Input::text()`, `Input::password()`… (`src/Tag/Input.php:40-…`), `NoEncode::string()` (`src/NoEncode.php:39`), `ButtonGroup::create()`, `CheckboxList::create()`, `RadioList::create()` use `new static()`: `AppInput::hidden('token')` is an `AppInput`. The factories that return **another** class keep it: `Input::checkbox(): Checkbox` (`src/Tag/Input.php:111`), `Html::a(): A` — to get your own `Link` from a facade, extend the facade (section 3) and redeclare the method.
 
-Measured on a named subclass: `NoEncodeChild::string('<i>x</i>')` → `NoEncodeChild`; `InputChild::hidden('token', 'abc')` → `InputChild`, `<input type="hidden" name="token" value="abc">`.
+Measured on an anonymous subclass of `Input` (`tests/Model/TagCest.php::staticFactoryBuildsTheSubclass`, `:39-50`): `$input::hidden('token', 'abc')` → the subclass, `<input type="hidden" name="token" value="abc">`. `NoEncode::string()` on a subclass is not measured.
 
 ## 3. Extend the facade
 

@@ -23,14 +23,18 @@ Nothing else changes in the calling code. Every factory returns the Blackcube ta
 | `label` | `($content = '', ?string $for = null)` | `Label` |
 | `input` | `(string $type, ?string $name = null, $value = null, array $attributes = [])` | `Input` |
 | `textInput` / `hiddenInput` / `passwordInput` | `(?string $name = null, $value = null, array $attributes = [])` | `Input` |
-| `buttonInput` / `submitInput` / `resetInput` | `(?string $label, array $attributes = [])` | `Input` |
+| `buttonInput` | `(?string $label = 'Button', array $attributes = [])` | `Input` |
+| `submitInput` | `(?string $label = 'Submit', array $attributes = [])` | `Input` |
+| `resetInput` | `(?string $label = 'Reset', array $attributes = [])` | `Input` |
 | `checkbox` / `radio` | `(?string $name = null, $value = null, array $attributes = [])` | `Checkbox` / `Radio` |
 | `file` / `range` / `color` | same shape | `File` / `Range` / `Color` |
 | `textarea` | `(?string $name = null, $value = null, array $attributes = [])` | `Textarea` |
 | `select` | `(?string $name = null)` | `Select` |
 | `option` | `($content = '', $value = null)` | `Option` |
 | `optgroup` | `()` | `Optgroup` |
-| `button` / `submitButton` / `resetButton` | `($content = 'Button', array $attributes = [])` | `Button` |
+| `button` | `(string\|Stringable\|int\|float\|null $content = 'Button', array $attributes = [])` | `Button` |
+| `submitButton` | `(string\|Stringable\|int\|float\|null $content = 'Submit', array $attributes = [])` | `Button` |
+| `resetButton` | `(string\|Stringable\|int\|float\|null $content = 'Reset', array $attributes = [])` | `Button` |
 | `checkboxList` / `radioList` | `(string $name)` | `CheckboxList` / `RadioList` |
 | `ul` / `ol` / `table` / `thead` / `tbody` / `tfoot` / `tr` / `col` / `colgroup` / `datalist` / `fieldset` | `(array $attributes = [])` | the tag |
 | `li` / `td` / `th` / `caption` / `div` / `span` / `p` / `h1`…`h6` / `em` / `strong` / `small` / `b` / `i` / `code` / `pre` / `body` / `article` / `section` / `nav` / `aside` / `hgroup` / `header` / `footer` / `address` / `legend` / `title` | `($content = '', array $attributes = [])` | the tag |
@@ -38,7 +42,8 @@ Nothing else changes in the calling code. Every factory returns the Blackcube ta
 | `br` / `video` / `audio` / `picture` / `source` | `()` | the tag |
 | `track` | `(?string $src = null)` | `Track` |
 | `hr` / `meta` | `(array $attributes = [])` | the tag |
-| `link` / `cssFile` | `(?string $url, array $attributes = [])` | `Link` |
+| `link` | `(?string $url = null, array $attributes = [])` | `Link` |
+| `cssFile` | `(string $url, array $attributes = [])` | `Link` |
 | `script` / `javaScriptFile` / `style` / `noscript` | content or url first | `Script` / `Style` / `Noscript` |
 | `abbr` / `bdi` / `bdo` / `blockquote` / `canvas` / `cite` / `data` / `dd` / `del` / `details` / `dfn` / `dialog` / `dl` / `dt` / `figcaption` / `figure` / `head` / `ins` / `kbd` / `main` / `map` / `mark` / `meter` / `output` / `progress` / `q` / `rp` / `rt` / `ruby` / `s` / `samp` / `search` / `slot` / `sub` / `summary` / `sup` / `template` / `time` / `u` | `($content = '', array $attributes = [])` | the tag |
 | `object` / `var` | `($content = '', array $attributes = [])` | `ObjectTag` / `VarTag` |
