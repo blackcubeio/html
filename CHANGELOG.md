@@ -2,11 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-23
 
 ### Changed
 
 - The major version follows the Blackcube 2.0.0 packages.
+
+### Documentation
+
+- `docs/`: the developer documentation (installation, the facade, the tags, `Aurelia`, extension).
 
 ## [1.1.1] - 2026-12-04
 
