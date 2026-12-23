@@ -114,7 +114,7 @@ types; nothing else changes.
 The code of this package is released under the BSD-3-Clause License.
 See [LICENSE.md](LICENSE.md).
 
-Copyright (c) 2026 Blackcube - Philippe Gaultier.
+Copyright (c) 2027 Blackcube - Philippe Gaultier.
 
 ## Author
 
