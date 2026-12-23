@@ -12,6 +12,9 @@ This package redeclares the tags, the widgets and the `Html` facade of
 Software team released under the BSD-3-Clause License, without the `final`
 keyword: see [Credits](#credits).
 
+Documentation: [docs/](docs/index.md) for developers, [llm-doc/](llm-doc/index.md) for LLMs — both shipped in the
+package.
+
 ## Installation
 
 ```bash
@@ -20,8 +23,8 @@ composer require blackcube/html
 
 ## Requirements
 
-- PHP 8.2
-- yiisoft/html
+- PHP ^8.2
+- yiisoft/html ^4.3
 
 Nothing else: the package has no Blackcube dependency and works on its own.
 
@@ -72,8 +75,8 @@ class Link extends A
 $link = (new Link())->href('/page');   // still a Link
 ```
 
-The static factories use `new static()`: `Link::hidden()` on an `Input`
-subclass returns the subclass. The facade itself can be extended.
+The static factories use `new static()`: on `class AppInput extends Input`,
+`AppInput::hidden()` returns an `AppInput`. The facade itself can be extended.
 
 ## Aurelia attributes
 

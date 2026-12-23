@@ -38,17 +38,27 @@ Measured on an anonymous subclass of `Input` (`tests/Model/TagCest.php::staticFa
 namespace App\Html;
 
 use Blackcube\Html\Html as BlackcubeHtml;
+use Stringable;
 
 class Html extends BlackcubeHtml
 {
-    public static function link(string $content, string $url): Link
+    public static function a(string|Stringable|int|float|null $content = '', ?string $url = null, array $attributes = []): Link
     {
-        return (new Link())->content($content)->href($url);
+        $tag = (new Link())->attributes($attributes);
+        if ($content !== '') {
+            $tag = $tag->content($content);
+        }
+        if ($url !== null) {
+            $tag = $tag->url($url);
+        }
+        return $tag;
     }
 }
+
+echo Html::a('Go', '/page')->external();   // App\Html\Link
 ```
 
-`Html` is a class of static methods without state (two `private const`): subclassing adds factories; the inherited ones keep returning the Blackcube tags (`tests/Model/HtmlCest.php::extendedFacadeKeepsWorking`).
+`Html` is a class of static methods without state (two `private const`): subclassing adds factories or redeclares one; a redeclared factory keeps the parent signature and may narrow the return type to a subclass of the parent's (`Link extends A`). The inherited ones keep returning the Blackcube tags (`tests/Model/HtmlCest.php::extendedFacadeKeepsWorking`). `Html::link()` already exists (`<link>` tag, `src/Html.php:479`): a new factory needs another name.
 
 ## 4. Extend a widget
 

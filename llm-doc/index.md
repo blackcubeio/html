@@ -24,8 +24,8 @@
 - Rendering is ISO yiisoft: same method names, same signatures, same HTML; it is tested upstream. The tests here cover what the package adds: extension (`tests/Model/TagCest.php`, `HtmlCest.php`) and `Aurelia` (`AureliaCest.php`).
 - The bases type the Blackcube tags: `ListTag::items(Li ...)` (`src/Tag/Base/ListTag.php:33`), `TableRowsContainerTag::rows(Tr ...)` (`:32`), `TagSourcesTrait::sources(Source ...)` (`:29`), `MediaTag::tracks(Track ...)` (`:50`), `BooleanInputTag` renders its uncheck input with `Input::hidden()`. A yiisoft `Li` is not accepted by a Blackcube `Ul`.
 - Nothing is `final` in `src/`: every method of every base is overridable. The render hooks are `prepareAttributes()`, `before()`, `after()` (`src/Tag/Base/Tag.php:175-182`), `prepend()` (`src/Tag/Base/NormalTag.php:53`), `getName()`, `generateContent()`. See `extension.md`.
-- The mirrored files keep the yiisoft form (`!empty`, several `return`, inline arrays…) so that a version bump of yiisoft/html is ported by diffing `vendor/yiisoft/html/src` against `src`. The 11 files the checkers flag are acted in `docs/blackcube/PROJECT_BYPASS.md`; do not restyle them.
-- `Aurelia` is the single source of Aurelia attributes on the PHP side; the same class exists today in `Blackcube\Form` and `Blackcube\Bleet`, to be removed when those packages move onto this one.
+- The mirrored files keep the yiisoft form (`!empty`, several `return`, inline arrays…) so that a version bump of yiisoft/html is ported by diffing `vendor/yiisoft/html/src` against `src`. The 12 files the checkers flag are acted in `docs/blackcube/PROJECT_BYPASS.md`; do not restyle them.
+- `Aurelia` is the single source of Aurelia attributes on the PHP side; `blackcube/bleet` uses it (`yii-bleet/src/Traits/BleetAureliaTrait.php:13`).
 
 ## Parts
 

@@ -51,4 +51,4 @@ Same key handling; differences with the custom attribute form: plain string valu
 
 ## 4. Measured
 
-`tests/Model/AureliaCest.php`: the three examples above are asserted character by character.
+`tests/Model/AureliaCest.php`: the §2 example is asserted character by character (`customElement`, `:51-71`); the §1 example is asserted in two parts, `customAttribute` (`:25-37`, without `title.bind`) and `customAttributeEscaping` (`:39-49`, `title.bind` and an escaped plain value); `boundNumber` asserts bound numbers (`int`, `float`) on both methods.
