@@ -30,7 +30,7 @@ echo (new Link())->href('/page')->external()->content('Go');
 
 `Input::hidden()`, `Input::text()`, `Input::password()`… (`src/Tag/Input.php:40-…`), `NoEncode::string()` (`src/NoEncode.php:39`), `ButtonGroup::create()`, `CheckboxList::create()`, `RadioList::create()` use `new static()`: `AppInput::hidden('token')` is an `AppInput`. The factories that return **another** class keep it: `Input::checkbox(): Checkbox` (`src/Tag/Input.php:111`), `Html::a(): A` — to get your own `Link` from a facade, extend the facade (section 3) and redeclare the method.
 
-Measured on a named subclass: `NoEncodeChild::string('<i>x</i>')` → `NoEncodeChild`; `InputChild::hidden('token', 'abc')` → `InputChild`, `<input type="hidden" name="token" value="abc">`.
+Measured on an anonymous subclass of `Input` (`tests/Model/TagCest.php::staticFactoryBuildsTheSubclass`, `:39-50`): `$input::hidden('token', 'abc')` → the subclass, `<input type="hidden" name="token" value="abc">`. `NoEncode::string()` on a subclass is not measured.
 
 ## 3. Extend the facade
 
@@ -38,17 +38,27 @@ Measured on a named subclass: `NoEncodeChild::string('<i>x</i>')` → `NoEncodeC
 namespace App\Html;
 
 use Blackcube\Html\Html as BlackcubeHtml;
+use Stringable;
 
 class Html extends BlackcubeHtml
 {
-    public static function link(string $content, string $url): Link
+    public static function a(string|Stringable|int|float|null $content = '', ?string $url = null, array $attributes = []): Link
     {
-        return (new Link())->content($content)->href($url);
+        $tag = (new Link())->attributes($attributes);
+        if ($content !== '') {
+            $tag = $tag->content($content);
+        }
+        if ($url !== null) {
+            $tag = $tag->url($url);
+        }
+        return $tag;
     }
 }
+
+echo Html::a('Go', '/page')->external();   // App\Html\Link
 ```
 
-`Html` is a class of static methods without state (two `private const`): subclassing adds factories; the inherited ones keep returning the Blackcube tags (`tests/Model/HtmlCest.php::extendedFacadeKeepsWorking`).
+`Html` is a class of static methods without state (two `private const`): subclassing adds factories or redeclares one; a redeclared factory keeps the parent signature and may narrow the return type to a subclass of the parent's (`Link extends A`). The inherited ones keep returning the Blackcube tags (`tests/Model/HtmlCest.php::extendedFacadeKeepsWorking`). `Html::link()` already exists (`<link>` tag, `src/Html.php:479`): a new factory needs another name.
 
 ## 4. Extend a widget
 

@@ -22,12 +22,13 @@ Html::button('Edit')->attribute('bleet-modal', Aurelia::attributesCustomAttribut
 | plain, camelCase | string | key to kebab-case; `:` → `\:`, `;` → `\;` |
 | plain | bool | `true` / `false` |
 | with binding command (`.bind`, `.one-way`, `.two-way`, `.one-time`, `.trigger`, `.capture`, `.ref`, `.attr` — `BINDING_COMMANDS`, `:25`) | bool | `true` / `false` |
+| with binding command | `int`, `float` | `Json::encode()`, not quoted (`:58-59`) |
 | with binding command | anything else | `Json::encode()` without its outer quotes, `'` → `\'`, wrapped in single quotes |
 | any | `null` | skipped |
 
 Parts are joined with `; ` and the string ends with `;`.
 
-## 2. `attributesCustomElement(array $options): array` (`:86`)
+## 2. `attributesCustomElement(array $options): array` (`:88`)
 
 Attributes of a dedicated custom element: `Html::tag('bleet-dialog', '', Aurelia::attributesCustomElement([...]))->encode(false)`.
 
@@ -42,12 +43,12 @@ Aurelia::attributesCustomElement([
 // ['field-name' => 'content', 'options.bind' => '{"theme":"snow"}', 'disabled' => 'false', 'content.bind' => "'text'"]
 ```
 
-Same key handling; differences with the custom attribute form: plain string values are not escaped (the tag renderer encodes them), and with a binding command an **array** value becomes its JSON as is (not quoted) — an array is a binding expression, a scalar a quoted literal.
+Same key handling; differences with the custom attribute form: plain string values are not escaped (the tag renderer encodes them), and with a binding command an **array** value becomes its JSON with `'` → `\'` (not quoted, `:101-104`) — an array is a binding expression, a string a quoted literal.
 
 ## 3. Key conversion
 
-`camelToKebab()` (`:138`) = `Yiisoft\Strings\Inflector::pascalCaseToId($input, '-')`: `fieldName` → `field-name`, `autoClose` → `auto-close`. The binding command is detected by suffix (`extractBindingCommand()`, `:122`), the base name converted, the suffix put back: `url.bind` stays `url.bind`, `optionsData.bind` → `options-data.bind`.
+`camelToKebab()` (`:142`) = `Yiisoft\Strings\Inflector::pascalCaseToId($input, '-')`: `fieldName` → `field-name`, `autoClose` → `auto-close`. The binding command is detected by suffix (`extractBindingCommand()`, `:126`), the base name converted, the suffix put back: `url.bind` stays `url.bind`, `optionsData.bind` → `options-data.bind`.
 
 ## 4. Measured
 
-`tests/Model/AureliaCest.php`: the three examples above are asserted character by character.
+`tests/Model/AureliaCest.php`: the §2 example is asserted character by character (`customElement`, `:51-71`); the §1 example is asserted in two parts, `customAttribute` (`:25-37`, without `title.bind`) and `customAttributeEscaping` (`:39-49`, `title.bind` and an escaped plain value); `boundNumber` asserts bound numbers (`int`, `float`) on both methods.

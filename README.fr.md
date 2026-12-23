@@ -13,6 +13,9 @@ Ce paquet redéclare les balises, les widgets et la façade `Html` de
 Software publiée sous licence BSD-3-Clause, sans le mot-clé `final` : voir
 [Crédits](#crédits).
 
+Documentation : [docs/](docs/index.md) pour les développeurs, [llm-doc/](llm-doc/index.md) pour les LLM — toutes
+deux livrées avec le paquet.
+
 ## Installation
 
 ```bash
@@ -21,8 +24,8 @@ composer require blackcube/html
 
 ## Prérequis
 
-- PHP 8.2
-- yiisoft/html
+- PHP ^8.2
+- yiisoft/html ^4.3
 
 Rien d'autre : le paquet n'a aucune dépendance Blackcube et s'utilise seul.
 
@@ -73,8 +76,8 @@ class Link extends A
 $link = (new Link())->href('/page');   // toujours un Link
 ```
 
-Les fabriques statiques font `new static()` : `Link::hidden()` sur une
-sous-classe d'`Input` renvoie la sous-classe. La façade elle-même peut être
+Les fabriques statiques font `new static()` : avec `class AppInput extends Input`,
+`AppInput::hidden()` renvoie un `AppInput`. La façade elle-même peut être
 étendue.
 
 ## Attributs Aurelia
@@ -116,7 +119,7 @@ rien d'autre ne change.
 Le code de ce paquet est distribué sous licence BSD-3-Clause.
 Voir [LICENSE.md](LICENSE.md).
 
-Copyright (c) 2026 Blackcube - Philippe Gaultier.
+Copyright (c) 2027 Blackcube - Philippe Gaultier.
 
 ## Auteur
 
